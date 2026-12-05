@@ -191,7 +191,6 @@ footer p { margin: 0; }
 #chat { position: fixed; right: 1.25rem; bottom: 4.5rem; z-index: 20; width: min(20rem, calc(100vw - 2.5rem)); max-height: 26rem; display: none; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(23, 32, 43, .14); overflow: hidden; font-size: .875rem; }
 #chat.open { display: flex; }
 #chat .hd { padding: .6rem .9rem; background: var(--navy); color: #fff; font-family: var(--title); font-size: 1rem; font-weight: 500; }
-#chat .hd small { font-family: var(--sans); font-size: .75rem; color: #c9d4e0; margin-left: .4rem; }
 #chat .log { flex: 1; overflow: auto; padding: .75rem; }
 #chat .m { margin: .4rem 0; padding: .5rem .65rem; border-radius: 8px; max-width: 90%; line-height: 1.45; overflow-wrap: anywhere; }
 #chat .u { background: var(--navy); color: #fff; margin-left: auto; }
