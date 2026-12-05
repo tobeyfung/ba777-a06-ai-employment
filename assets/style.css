@@ -68,6 +68,7 @@ section.wrap, .band { padding-top: 5rem; padding-bottom: 1rem; scroll-margin-top
 header + main > section:first-child { padding-top: 3.5rem; padding-bottom: 4rem; } /* masthead already gives space above */
 section.band { padding-top: 3.5rem; }
 .dash-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: 2rem 0 1rem; }
+h2 + .dash-tabs { margin-top: 0; }
 .dash-tabs button { font-family: var(--title); font-size: 1.25rem; font-weight: 500; text-align: left; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, border-color .2s; }
 .dash-tabs button span { display: block; font-family: var(--sans); font-size: .875rem; color: var(--warm); }
 .dash-tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
