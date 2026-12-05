@@ -13,13 +13,21 @@ Results show association, not causation. Only use these facts; say so if a quest
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).end();
-  const { question } = req.body || {};
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 300, system: CONTEXT,
-                           messages: [{ role: "user", content: String(question).slice(0, 1000) }] }),
-  });
-  const data = await r.json();
-  res.status(200).json({ answer: data?.content?.[0]?.text ?? "No answer." });
+  const question = String(req.body?.question ?? "").trim().slice(0, 1000);
+  if (!question) return res.status(400).json({ answer: "Please type a question." });
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ answer: "The chatbot isn't set up yet (no API key on the server)." });
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+      body: JSON.stringify({ model: "claude-haiku-5-5", max_tokens: 300, system: CONTEXT,
+                             messages: [{ role: "user", content: question }] }),
+    });
+    const data = await r.json();
+    if (!r.ok) { console.error("Anthropic API error", r.status, data?.error?.message); return res.status(502).json({ answer: "Sorry, the chat service had a problem. Try again later." }); }
+    res.status(200).json({ answer: data?.content?.[0]?.text ?? "Sorry, I couldn't get an answer." });
+  } catch (e) {
+    console.error("Chat request failed", e);
+    res.status(502).json({ answer: "Sorry, the chat service is unavailable." });
+  }
 }

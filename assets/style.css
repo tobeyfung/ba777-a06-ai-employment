@@ -186,16 +186,19 @@ footer p { margin: 0; }
 }
 
 /* "Ask our data" chat widget (starter kit), in the site palette */
-#chat-btn { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 20; font: 600 .875rem var(--sans); background: var(--navy); color: #fff; border: 0; border-radius: 99px; padding: .7rem 1.1rem; cursor: pointer; }
-#chat-btn:hover { background: var(--accent); }
+#chat-btn { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 20; font: 600 .875rem var(--sans); background: var(--warm); color: #fff; border: 0; border-radius: 99px; box-shadow: 0 4px 14px rgba(23, 32, 43, .25); padding: .7rem 1.1rem; cursor: pointer; }
+#chat-btn:hover { background: #8a3f1e; }
 #chat { position: fixed; right: 1.25rem; bottom: 4.5rem; z-index: 20; width: min(20rem, calc(100vw - 2.5rem)); max-height: 26rem; display: none; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(23, 32, 43, .14); overflow: hidden; font-size: .875rem; }
 #chat.open { display: flex; }
 #chat .hd { padding: .6rem .9rem; background: var(--navy); color: #fff; font-family: var(--title); font-size: 1rem; font-weight: 500; }
 #chat .hd small { font-family: var(--sans); font-size: .75rem; color: #c9d4e0; margin-left: .4rem; }
 #chat .log { flex: 1; overflow: auto; padding: .75rem; }
-#chat .m { margin: .4rem 0; padding: .5rem .65rem; border-radius: 8px; max-width: 90%; line-height: 1.45; }
+#chat .m { margin: .4rem 0; padding: .5rem .65rem; border-radius: 8px; max-width: 90%; line-height: 1.45; overflow-wrap: anywhere; }
 #chat .u { background: var(--navy); color: #fff; margin-left: auto; }
 #chat .b { background: var(--sky); }
 #chat form { display: flex; border-top: 1px solid var(--line); }
 #chat input { flex: 1; min-width: 0; border: 0; padding: .65rem .75rem; font: inherit; }
 #chat form button { border: 0; background: #fff; color: var(--warm); font: 600 .875rem var(--sans); padding: 0 .9rem; cursor: pointer; }
+#chat .starters { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; margin: .5rem 0; }
+#chat .starters button { font: 500 .875rem var(--sans); text-align: left; background: #fff; color: var(--navy); border: 1px solid var(--navy); border-radius: 99px; padding: .35rem .8rem; cursor: pointer; }
+#chat .starters button:hover { background: var(--navy); color: #fff; }
