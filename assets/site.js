@@ -118,7 +118,30 @@ function renderControls() {
     `<label class="x-opt" style="--i:${i}"><input type="checkbox" value="${d.name}"${picked.has(d.name) ? " checked" : ""}><span class="box" aria-hidden="true"></span><span class="x-opt-name">${d.name}</span>${d.tier ? `<em class="tier t-${d.tier}">${d.tier}</em>` : ""}</label>`).join("");
   renderDropLabel();
   renderYears();
+  slideMarker($("#x-tabs"), '[aria-selected="true"]');
+  slideMarker($("#x-tiers"), '[aria-pressed="true"]');
 }
+
+// Slide a highlight from the previously selected button to the new one.
+// The buttons are re-rendered on every change, so the last position is kept on the container.
+function slideMarker(box, sel, animate = true) {
+  const on = box.querySelector(sel); if (!on || box.hidden) return;
+  const m = box.querySelector(".x-marker") || box.insertAdjacentElement("afterbegin", Object.assign(document.createElement("span"), { className: "x-marker" }));
+  m.setAttribute("aria-hidden", "true");
+  const to = { x: on.offsetLeft, w: on.offsetWidth }, from = (animate && box._marker) || to;
+  m.style.transition = "none"; m.style.transform = `translateX(${from.x}px)`; m.style.width = from.w + "px";
+  m.offsetWidth; // apply the start position before animating
+  m.style.transition = ""; m.style.transform = `translateX(${to.x}px)`; m.style.width = to.w + "px";
+  box._marker = to;
+}
+function slideAll(animate) {
+  slideMarker($("#x-tabs"), '[aria-selected="true"]', animate);
+  slideMarker($("#x-tiers"), '[aria-pressed="true"]', animate);
+  slideMarker($("#x-years"), '[aria-pressed="true"]', animate);
+}
+// Widths change when the web fonts arrive or the window resizes: snap the markers into place.
+addEventListener("resize", () => slideAll(false));
+document.fonts?.ready.then(() => slideAll(false));
 
 function renderDropLabel() {
   const v = VIEWS[state.view], n = state.picked[state.view].size;
@@ -132,6 +155,7 @@ function renderYears() {
   if (!ys.includes(state.year)) state.year = ys[0];
   $("#x-years").innerHTML = ys.map(y => `<button type="button" aria-pressed="${y === state.year}" data-year="${y}">${y}</button>`).join("") +
     `<button type="button" class="play" data-play>${timer ? "Pause" : "Play ▸"}</button>`;
+  slideMarker($("#x-years"), '[aria-pressed="true"]');
 }
 
 // Count the number shown next to a bar from its old value to the new one.

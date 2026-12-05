@@ -82,15 +82,18 @@ h2 + .dash-tabs { margin-top: 0; }
 
 /* Explorer */
 .x-panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.75rem; margin-top: 1.5rem; }
-.x-tabs { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
+.x-tabs { position: relative; display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
 .x-tabs button { transition: color .25s, border-color .25s; border: 0; background: none; padding: .7rem 1rem; font-size: 1.25rem; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
-.x-tabs button[aria-selected="true"] { color: var(--navy); border-bottom-color: var(--warm); }
+.x-tabs button[aria-selected="true"] { color: var(--navy); }
+.x-tabs .x-marker { position: absolute; left: 0; bottom: -1px; height: 3px; background: var(--warm); }
+.x-marker { transition: transform .45s cubic-bezier(.22, 1, .36, 1), width .45s cubic-bezier(.22, 1, .36, 1); pointer-events: none; }
+.x-seg .x-marker { position: absolute; top: 0; bottom: 0; left: 0; background: var(--navy); }
 .x-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-bottom: 1.25rem; }
-.x-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.x-seg { position: relative; background: #fff; display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .x-seg[hidden] { display: none; }
-.x-seg button { font: inherit; font-size: .875rem; transition: background .25s, color .25s; border: 0; border-left: 1px solid var(--line); background: #fff; color: var(--ink); padding: .45rem .85rem; cursor: pointer; }
-.x-seg button:first-child { border-left: 0; }
-.x-seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.x-seg button { font: inherit; font-size: .875rem; transition: background .25s, color .25s; border: 0; border-left: 1px solid var(--line); background: transparent; position: relative; z-index: 1; color: var(--ink); padding: .45rem .85rem; cursor: pointer; }
+.x-seg button:first-of-type { border-left: 0; }
+.x-seg button[aria-pressed="true"] { color: #fff; }
 .x-seg .play { font-weight: 600; color: var(--accent); }
 /* Checkbox dropdown */
 .x-dd { position: relative; }
