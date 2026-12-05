@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Adoption and Employment | BA777 Team A06</title>
+  <meta name="description" content="How AI exposure relates to U.S. jobs, wages and job openings, 2023 to 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="topbar">
+        <p class="brand-row"><span class="brand">Team A06 · BA777</span><a href="https://colab.research.google.com/drive/19efYOodPVtuzhtIDZ-IKPi3lg5SdyoZA" target="_blank" rel="noopener">Notebook link</a><a href="https://lookerstudio.google.com/reporting/d618ea47-221d-483e-91f7-94ed0dad4209" target="_blank" rel="noopener">Dashboard link</a></p>
+        <p class="names"><span class="sr-only">Team members: </span>Sophia Lee · Jingyu Zhang · Shihan Huang · Muntira (View) Samalapa · Tobey Fung</p>
+      </div>
+      <h1>Relationship Between AI Adoption and Employment</h1>
+      <p class="lede">A tool for job seekers: see how U.S. jobs, wages and job openings changed from 2023 to 2025 in occupations with high, moderate and low exposure to AI.</p>
+      <dl class="facts">
+        <div><dt>Occupations</dt><dd>667</dd></div>
+        <div><dt>Industries</dt><dd>16</dd></div>
+        <div><dt>Period</dt><dd>2023 – 2025</dd></div>
+        <div><dt>Exposure tiers</dt><dd>High · Moderate · Low</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap" aria-labelledby="problem">
+      <h2 id="problem">Business problem</h2>
+      <p class="prose big">Since generative AI tools took off in late 2022, many people worry AI will take away jobs, while others think it will mostly help workers. For new graduates looking for work, it is hard to know which is true. We looked at U.S. employment from 2023 to 2025, grouped occupations by High, Moderate and Low AI exposure, and asked one question: <strong>is AI replacing workers, or helping them?</strong></p>
+    </section>
+
+    <section class="band" aria-labelledby="dash">
+      <div class="wrap">
+        <h2 id="dash">Dashboard</h2>
+        <p class="note prose">Filter by AI exposure tier and date. Sign in with a BU Google account to view.</p>
+
+        <div class="dash-tabs" role="tablist" aria-label="Dashboard page">
+          <button type="button" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true"><span>Page 1</span> Occupations, wages, companies and markets</button>
+          <button type="button" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false"><span>Page 2</span> Is AI changing hiring demand?</button>
+        </div>
+        <div class="dash-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a">
+        <div class="embed embed-a">
+          <iframe
+            src="https://lookerstudio.google.com/embed/reporting/d618ea47-221d-483e-91f7-94ed0dad4209/page/aGlEG"
+            title="Dashboard page 1: occupations, wages, companies and markets by AI exposure"
+            loading="lazy"
+            allowfullscreen
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+        </div>
+        </div>
+        <div class="dash-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+        <div class="embed embed-b">
+          <iframe
+            src="https://lookerstudio.google.com/embed/reporting/d618ea47-221d-483e-91f7-94ed0dad4209/page/p_8zx1dcbx9d"
+            title="Dashboard page 2: job openings and layoffs by AI exposure"
+            loading="lazy"
+            allowfullscreen
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="explorer" aria-labelledby="explore">
+      <h2 id="explore">Explore by industry</h2>
+      <p class="prose" id="x-intro"></p>
+      <div class="x-panel">
+        <div class="x-tabs" id="x-tabs" role="tablist" aria-label="Data set"></div>
+        <div class="x-controls">
+          <div class="x-dd" id="x-dd">
+            <button type="button" class="x-dd-btn" id="x-dd-btn" aria-expanded="false" aria-controls="x-dd-panel"><span id="x-dd-label">Compare</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <div class="x-dd-panel" id="x-dd-panel" role="group" aria-label="Choose what to compare">
+              <div class="x-dd-actions"><button type="button" id="x-all" class="link">Select all</button><button type="button" id="x-none" class="link">Clear</button></div>
+              <div class="x-dd-list" id="x-dd-list"></div>
+            </div>
+          </div>
+          <div class="x-dd" id="x-md">
+            <button type="button" class="x-dd-btn" id="x-md-btn" aria-expanded="false" aria-controls="x-md-panel"><span id="x-md-label">Show</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <div class="x-dd-panel" id="x-md-panel" role="radiogroup" aria-label="What to show">
+              <div class="x-dd-list" id="x-md-list"></div>
+            </div>
+          </div>
+          <div class="x-seg" id="x-years" aria-label="Year"></div>
+          <div class="x-seg" id="x-tiers" aria-label="AI exposure tier"></div>
+        </div>
+        <p class="x-caption" id="x-caption" aria-live="polite"></p>
+        <div class="x-chart" id="x-chart"></div>
+        <p class="note" id="x-empty" hidden>Nothing selected. Pick at least one item above.</p>
+        <p class="note" id="x-source"></p>
+      </div>
+    </section>
+
+    <section class="wrap alt" aria-labelledby="takeaways">
+      <h2 id="takeaways">Key takeaways for job seekers</h2>
+      <div class="cards">
+        <article>
+          <p class="figure">+2.59%</p>
+          <h3>Jobs grew in every exposure group</h3>
+          <p>Moderate-exposure occupations grew fastest, adding about 1.54 million jobs. High grew 0.73% and Low grew 0.76%.</p>
+        </article>
+        <article>
+          <p class="figure">+6.00%</p>
+          <h3>High exposure pays more, but pay grew slower</h3>
+          <p>High-exposure occupations had the highest average wages but the slowest growth in average median wages, against +7.53% for Low and +7.99% for Moderate.</p>
+        </article>
+        <article>
+          <p class="figure">40.1%</p>
+          <h3>Higher exposure did not mean more job losses</h3>
+          <p>Only 40.1% of moderate-exposure occupations lost jobs, the lowest share. Low had the highest (56.1%), and High sat between them (50.6%).</p>
+        </article>
+        <article>
+          <p class="figure">−17.80%</p>
+          <h3>Hiring slowed least where AI exposure is high</h3>
+          <p>Job openings fell in all 16 industries, but least in high-exposure industries, compared with moderate (−24.09%) and low (−33.76%).</p>
+        </article>
+      </div>
+      <aside class="advice">
+        <h3>What this means for you</h3>
+        <p>Don’t avoid high-exposure fields. Look for roles where AI supports the work, and build skills that complement AI.</p>
+      </aside>
+    </section>
+
+    <section class="wrap" aria-labelledby="data">
+      <h2 id="data">About the data</h2>
+      <p class="prose">We matched U.S. employment and wage data with AI exposure scores for 667 occupations and grouped them into High, Moderate and Low exposure. All data covers 2023 to 2025.</p>
+      <h3 class="sub">Sources</h3>
+          <div class="sources">
+            <div>
+            <p class="group">Occupations and AI exposure</p>
+            <ul>
+              <li><a href="https://www.bls.gov/oes/tables.htm">Occupational Employment and Wage Statistics</a><span>U.S. Bureau of Labor Statistics</span></li>
+              <li><a href="https://github.com/AIOE-Data/AIOE">AI Occupational Exposure</a><span>Felten, Raj and Seamans</span></li>
+            </ul>
+            </div>
+            <div>
+            <p class="group">Hiring and layoffs</p>
+            <ul>
+              <li><a href="https://www.bls.gov/jlt/">Job Openings and Labor Turnover Survey</a><span>U.S. Bureau of Labor Statistics</span></li>
+              <li><a href="https://www.kaggle.com/datasets/swaptr/layoffs-2022">Layoffs.fyi</a><span>Kaggle</span></li>
+            </ul>
+            </div>
+            <div>
+            <p class="group">Companies and markets</p>
+            <ul>
+              <li><a href="https://www.kaggle.com/datasets/darkmatternet/s-and-p-500-stocks-25-years-of-data-updated-daily">S&amp;P 500 stock prices</a><span>Kaggle · Yahoo Finance</span></li>
+              <li><a href="https://www.sec.gov/dera/data/financial-statement-data-sets">Financial Statement Data Sets</a><span>U.S. Securities and Exchange Commission</span></li>
+              <li><a href="https://fred.stlouisfed.org/series/FEDFUNDS">Federal Funds Effective Rate</a><span>Federal Reserve Bank of St. Louis</span></li>
+            </ul>
+            </div>
+          </div>
+      <div class="limits">
+          <h3>Limits</h3>
+          <ul>
+            <li><strong>Association, not causation.</strong> These results show what moved together. They can’t tell us whether AI caused the changes.</li>
+            <li>An AI exposure score is an estimate of how much an occupation’s tasks overlap with what AI can do. It doesn’t show whether employers actually use AI.</li>
+            <li>Other factors were in play: interest rates rose through 2023, peaking at 5.33%, and then came down.</li>
+            <li>Three years is a short window, and Layoffs.fyi mostly covers tech companies.</li>
+          </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Boston University · Fall 2026. Built with help from AI tools.</p>
+    </div>
+  </footer>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/chat.js" defer></script>
+</body>
+</html>
