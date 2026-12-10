@@ -46,4 +46,4 @@ Seven public datasets (BLS OEWS and JOLTS, Felten/Raj/Seamans AI exposure scores
 
 ## Team
 
-Team A06: Sophia, Jingyu, Shihan, View and Tobey (project manager).
+Team A06: Sophia, Jingyu, Shihan, View, and Tobey.
