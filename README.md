@@ -77,4 +77,4 @@ Job openings fell more closely in line with the federal funds rate from 12 month
 
 ## Team
 
-Team 6: Sophia Lee, Jingyu Zhang, Shihan Huang, Muntira (View) Samalapa, Tobey Fung
+Team 6: Sophia Lee, Jingyu Zhang, Shihan Huang, Muntira (View) Samalapa, and Tobey Fung
