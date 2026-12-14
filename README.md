@@ -17,7 +17,7 @@ BA777 Team A06 compares U.S. employment, wages, job openings and layoffs across 
 Key findings:
 
 - **Employment** increased in every exposure group. Moderate-exposure occupations grew the most, while High and Low grew by about the same amount.
-- **Wages:** High-exposure occupations paid the most but had the slowest growth in average mean wages from 2023 to 2025 (+4.7%, vs. +6.0% for Low and +7.5% for Moderate).
+- **Wages:** High-exposure occupations paid the most but had the slowest growth in average median wages from 2023 to 2025 (+6.00%, vs. +7.53% for Low and +7.99% for Moderate).
 - **Job openings** fell in all 16 industries. The decline was smallest among high-exposure industries.
 - **Interest rates** line up with the slowdown in openings better than AI exposure does, so they are a competing explanation.
 - **Layoffs:** months with more layoff events also had more job openings (r = 0.83). Both were higher early in the period and declined, which may explain the correlation.
@@ -25,9 +25,9 @@ Key findings:
 
 We found no consistent pattern of larger job losses or greater declines in openings in higher-exposure groups. The results cannot tell us whether AI caused the changes. Job seekers should focus on how AI changes tasks within a role rather than avoid high-exposure fields, and universities and employers should prioritize AI-complementary skills.
 
-![Average wage by AI exposure level and year](docs/images/a-wages.png)
+![Average median wage by AI exposure level and year](docs/images/a-wages.png)
 
-*Figure 1. Average wage by AI exposure group, 2023 to 2025. High-exposure occupations pay the most in every year.*
+*Figure 1. Average median wage by AI exposure group, 2023 to 2025. High-exposure occupations pay the most in every year.*
 
 ---
 
@@ -76,13 +76,13 @@ Seven public datasets were cleaned in BigQuery SQL into 15 tables. The datasets 
 
 Moderate-exposure occupations added about 1.54 million jobs (+2.59%), while High (+0.73%) and Low (+0.76%) grew far less. The share of occupations that lost jobs was highest in the Low tier (56.1%), then High (50.6%), and lowest in Moderate (40.1%). The steepest individual declines were mostly in High-exposure clerical and sales roles, such as Statistical Assistants (−34.58%), Telemarketers (−28.38%), and Medical Transcriptionists (−20.74%), but the fastest-growing occupations also included High-exposure ones, such as Law Teachers, Postsecondary (+37.68%).
 
-| Exposure | Employment change, 2023 to 2025 | Share of occupations losing jobs | 2025 average wage | Average wage growth, 2023 to 2025 |
+| Exposure | Employment change, 2023 to 2025 | Share of occupations losing jobs | 2025 average median wage | Median wage growth, 2023 to 2025 |
 |---|---|---|---|---|
-| High | +0.73% | 50.6% | $95,533 | +4.7% |
-| Moderate | +2.59% | 40.1% | $73,461 | +7.5% |
-| Low | +0.76% | 56.1% | $55,264 | +6.0% |
+| High | +0.73% | 50.6% | $86,402 | +6.00% |
+| Moderate | +2.59% | 40.1% | $68,484 | +7.99% |
+| Low | +0.76% | 56.1% | $51,518 | +7.53% |
 
-Wages here are the average of each occupation's mean annual wage, in current dollars. Using median wages instead gives the same ranking: High grew slowest (+6.00%, against +7.99% for Moderate and +7.53% for Low).
+Wages are the average of each occupation's median annual wage, in current dollars. Using mean wages instead gives the same ranking: High grew slowest (+4.7%, against +7.5% for Moderate and +6.0% for Low).
 
 ### 2. Hiring slowed least in the most exposed industries
 
