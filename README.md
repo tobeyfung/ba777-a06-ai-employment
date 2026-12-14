@@ -12,10 +12,10 @@ We compared U.S. employment, wages, job openings and layoffs across occupations 
 
 | **+2.59%** | **−17.80%** | **0.83** |
 |:---|:---|:---|
-| employment growth in Moderate-exposure occupations (about 1.54 million jobs), against +0.73% High and +0.76% Low | change in average monthly job openings in High-exposure industries, against −24.09% Moderate and −33.76% Low | correlation between monthly layoff events and job openings, driven by both falling over time |
+| Employment growth in Moderate-exposure occupations (about 1.54 million jobs), against +0.73% High and +0.76% Low | Change in average monthly job openings in High-exposure industries, against −24.09% Moderate and −33.76% Low | Correlation between monthly layoff events and job openings, driven by both falling over time |
 
 - **Wages:** High exposure paid the most but median wages grew slowest (+6.00%, vs. +7.53% Low and +7.99% Moderate).
-- **Other drivers:** interest rates line up with the slowdown better than AI exposure does.
+- **Other drivers:** Interest rates line up with the slowdown better than AI exposure does.
 
 ---
 
