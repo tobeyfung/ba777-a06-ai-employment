@@ -4,6 +4,8 @@ We compared U.S. employment, wages, job openings and layoffs across occupations 
 
 **Links:** [Website](https://ba777-a06-ai-employment.vercel.app/) · [Dashboard](https://datastudio.google.com/reporting/d618ea47-221d-483e-91f7-94ed0dad4209)
 
+[![Slides](https://img.shields.io/badge/Slides-PDF-red?logo=adobeacrobatreader)](slides/ai-employment-slides.pdf) [![Notebook](https://img.shields.io/badge/Notebook-PDF-blue?logo=jupyter)](docs/ai-employment-notebook.pdf)
+
 ---
 
 ## Executive Summary
