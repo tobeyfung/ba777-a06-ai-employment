@@ -1,6 +1,6 @@
 # Relationship Between AI Adoption and Employment
 
-BA777 Team A06 compares U.S. employment, wages, job openings and layoffs across occupations and industries with High, Moderate and Low exposure to AI, built for job seekers and university planners deciding which fields and skills to prepare for.
+We compared U.S. employment, wages, job openings and layoffs across occupations and industries with High, Moderate and Low exposure to AI, to help job seekers and university planners decide which fields and skills to prepare for.
 
 **Links:** [Website](https://ba777-a06-ai-employment.vercel.app/) · [Dashboard](https://datastudio.google.com/reporting/d618ea47-221d-483e-91f7-94ed0dad4209)
 
